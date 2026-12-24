@@ -1,0 +1,15 @@
+{
+  "name": "Aqoon Labs",
+  "short_name": "Aqoon Labs",
+  "description": "Free coding and AI lessons for Somalis everywhere.",
+  "id": "/", "start_url": "/", "scope": "/",
+  "display": "standalone",
+  "background_color": "#174f9d",
+  "theme_color": "#174f9d",
+  "categories": ["education", "kids"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Aqoon Labs: learn to code in your own language</title>
+<meta name="description" content="Free, playful coding and AI lessons for Somalis everywhere, at any age. In English and Somali, with menus in six languages. No account needed.">
+<meta property="og:type" content="website"><meta property="og:url" content="__SITE__/">
+<meta property="og:title" content="Aqoon Labs: learn to code in your own language"><meta property="og:description" content="Free, playful coding and AI lessons for Somalis everywhere, at any age. In English and Somali, with menus in six languages. No account needed.">
+<meta property="og:image" content="__SITE__/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-180.png">
+<meta name="theme-color" content="#174f9d"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Aqoon Labs"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="stylesheet" href="fonts.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#071c3f);--ink:light-dark(#0a2549,#eef6ff);--soft:light-dark(#e6f1fd,#10305f);--line:light-dark(#c3dbf5,#2a5089);--mut:light-dark(#48648a,#a9c4e6);--blue:#1f66bd;--deep:#0a2e66;--flag:#4189dd;--sand:#f4bd62;--link:light-dark(#1f66bd,#8cc3ff);--ok:light-dark(#d9f5e6,#0f4a37);--okk:light-dark(#0c6a45,#8ff0c0);--bad:light-dark(#ffe6df,#5b2320);--badk:light-dark(#a63218,#ffc1b0);--spring:cubic-bezier(.3,1.7,.5,1)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:0}html.lenis{scroll-behavior:auto;height:auto}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Atkinson Hyperlegible Next","Baloo Bhaijaan 2",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.disp,button{font-family:Gabarito,"Baloo Bhaijaan 2",system-ui,sans-serif}h1,h2,h3{line-height:1.08;margin:0;text-wrap:balance;font-weight:800}h2{font-size:clamp(30px,4.6vw,46px)}p{margin:0}
+.band{padding:clamp(56px,8vw,104px) max(5vw,18px)}.in{max-width:1120px;margin:auto}
+code,pre,textarea{font-family:"Atkinson Hyperlegible Mono",ui-monospace,monospace;direction:ltr;unicode-bidi:isolate}p code,h3 code{background:var(--soft);padding:.05em .35em;border-radius:6px;font-weight:600;overflow-wrap:anywhere}
+button{font-size:18px;font-weight:600;min-height:48px;border:0;cursor:pointer;color:inherit;background:none;touch-action:manipulation}:focus-visible{outline:3px solid var(--sand);outline-offset:3px}
+.btn{background:var(--b,#fff);color:var(--c,var(--blue));padding:12px 26px;border-radius:16px;box-shadow:0 5px 0 var(--s,#bcd8f6);transition:transform .12s,box-shadow .12s,opacity .2s}.btn:active{transform:translateY(5px);box-shadow:0 0 0 var(--s,#bcd8f6)}.btn:disabled{opacity:.45;cursor:default}.btn.blue{--b:var(--blue);--c:#fff;--s:#123f7c}
+@keyframes clear{from{opacity:0;filter:blur(8px);transform:translateY(22px) scale(.98)}}@keyframes pop{from{opacity:0;transform:scale(.6)}}@keyframes swap{from{opacity:0;filter:blur(3px)}}
+.enter{animation:clear .8s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(var(--n,0)*90ms)}.swap [data-i]:not(h1,h2,p),.swap [data-k]{animation:swap .45s}
+[hidden]{display:none!important}
+/* Geeley's states: idle, talk, happy, dance, sad, sleep. Mouth shapes (visemes) show only in talk */
+.camel .v{display:none}.talk .m1{display:none}.talk[data-v=a] .va,.talk[data-v=e] .ve,.talk[data-v=o] .vo,.talk[data-v=m] .vm,.talk[data-v=f] .vf,.talk[data-v=l] .vl{display:block}
+.dance .m2{display:block}.dance .m1{display:none}
+.camel .eye{transition:transform .7s}.sleep .camel .eye{animation:none;transform:scaleY(.12)}.camel .pu{transition:transform .25s}
+.ch{animation:ch .65s cubic-bezier(.22,.7,.25,1) backwards;animation-delay:var(--at)}@keyframes ch{from{opacity:0;filter:blur(min(.2em,10px))}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+/* Geeley */
+.camel{display:block;overflow:visible}.camel g,.camel path,.camel ellipse{transform-box:fill-box}.camel .all{transform-origin:50% 100%;animation:breathe 3.2s ease-in-out infinite}.camel .eye{transform-origin:50% 50%;animation:blink 4.6s infinite}.camel .el{transform-origin:100% 80%;animation:ear 5s infinite}.camel .er{transform-origin:0 80%;animation:ear 5s .15s infinite reverse}.camel .hd{transform-origin:50% 90%;animation:nod 4.8s ease-in-out infinite}.camel .tl{transform-origin:0 0;animation:tail 1.6s ease-in-out infinite}
+.camel .m2,.camel .m3{display:none}.happy .m2,.sad .m3{display:block}.happy .m1,.sad .m1{display:none}
+.camel .hw{transform-box:view-box;transform:translate(52px,13px) scale(.86)}.camel .mo{transform-box:view-box;transform:translate(1.500px,11px) scale(.765)}.camel .ar{transform-origin:4% 78%}.camel .sh{transform-origin:50% 50%}.camel .v{transform-origin:50% 30%;animation:mouth .11s ease-out}@keyframes mouth{from{transform:scale(.86,.55)}}
+@keyframes breathe{50%{transform:scale(1.015,.985)}}@keyframes blink{0%,93%,100%{transform:none}96%{transform:scaleY(.08)}}@keyframes ear{0%,80%,100%{transform:none}85%{transform:rotate(-16deg)}90%{transform:rotate(9deg)}}@keyframes nod{50%{transform:rotate(-3deg) translateY(2px)}}@keyframes tail{50%{transform:rotate(-22deg)}}
+</style></head><body>
+<style>
+header{position:absolute;inset:0 0 auto;z-index:5;color:#fff;padding:max(12px,env(safe-area-inset-top)) max(5vw,18px) 12px}header .in{display:flex;align-items:center;gap:8px 26px}header a{color:#fff;text-decoration:none;font-weight:600;padding:10px 0}header a:hover{text-decoration:underline;text-underline-offset:5px}
+.logo{white-space:nowrap;display:flex;align-items:center;gap:9px;font:800 25px Gabarito,sans-serif;margin-inline-end:auto}.logo svg{width:30px}
+.lang{display:flex;align-items:center;gap:8px;font-weight:600}.lang select,select{font:600 16px "Atkinson Hyperlegible Next","Baloo Bhaijaan 2",sans-serif;min-height:44px;padding:6px 12px;border-radius:12px;border:2px solid #ffffff80;background:#0a2e66;color:#fff}
+#hero{position:relative;background:linear-gradient(#174f9d,#2d74cb 45%,#4189dd 66%,#a5d2fb 80%);overflow:clip;color:#fff;min-height:min(820px,100svh);display:grid;align-content:start}
+#hero .txt{position:relative;z-index:2;padding:clamp(96px,17vh,190px) max(5vw,18px) 0;width:100%}#hero .txt>div{max-width:1120px;margin:auto}
+#hero h1{font-size:clamp(40px,6.6vw,76px);max-width:9.5em;line-height:1}#hero p{max-width:31em;font-size:clamp(17px,1.7vw,20px);margin:18px 0 26px}
+#hstar{position:absolute;width:min(41vw,620px);inset-inline-end:max(1vw,calc(50vw - 660px));top:9%}#hstar polygon{animation:facet .9s calc(var(--n)*80ms) cubic-bezier(.2,.8,.2,1) backwards}#hstar g{transform-origin:0 0;animation:sway 14s ease-in-out infinite}
+@keyframes facet{from{opacity:0;transform:scale(.2) rotate(-50deg)}}@keyframes sway{50%{transform:rotate(7deg)}}
+#sea{position:absolute;inset:auto 0 0;width:100%;height:34%;direction:ltr}#sea svg{position:absolute;width:100%;height:100%;overflow:visible}.wv{animation:drift 9s ease-in-out infinite alternate}.wv.b{animation-duration:13s;animation-direction:alternate-reverse}#sea.live .wv,#sea.live #dhow svg{animation:none}#hero{touch-action:pan-y}.drop{position:absolute;border-radius:50% 50% 50% 0;background:#d9edff;pointer-events:none;z-index:1}@keyframes drift{to{transform:translateX(-70px)}}
+#dhow{position:absolute;width:clamp(84px,10vw,128px);left:29%;top:-11%;animation:sail 40s ease-in-out infinite alternate}#dhow svg{animation:bob 4s ease-in-out infinite;position:static;height:auto}@keyframes sail{to{left:46%}}@keyframes bob{50%{transform:translateY(5px) rotate(2deg)}}
+#mas{position:absolute;z-index:3;width:clamp(170px,26vw,335px);inset-inline-end:max(7vw,calc(50vw - 540px));bottom:3%;padding:0}#hi{position:absolute;bottom:66%;inset-inline-end:73%;width:max-content;max-width:166px;background:#fff;color:#0a2549;padding:10px 16px;border-radius:18px;border-end-end-radius:4px;font-size:19px;animation:pop .6s 1.3s var(--spring) backwards}
+@media(max-width:760px){header nav{display:none}.lang span{display:none}#hero{min-height:0;padding-bottom:350px}#hstar{width:380px;top:auto;bottom:60px;inset-inline-end:-40px}#sea{height:210px}#mas{width:205px;inset-inline-end:22px;bottom:14px}#hi{inset-inline-end:73%;bottom:70%;max-width:140px;font-size:17px}#dhow{left:4%;top:4%;}@keyframes sail{to{left:16%}}}
+</style>
+<header><div class="in"><a class="logo" href="#top"><svg viewBox="-100 -100 200 190" aria-hidden="true" data-star></svg>Aqoon Labs</a>
+<nav><a href="#learn" data-i="learn" style="margin-inline-end:26px">Lessons</a><a href="#play" data-i="play" style="margin-inline-end:26px">Playground</a><a href="#about" data-i="about">About</a></nav>
+<label class="lang"><span data-i="language">Language</span><select id="lang" aria-label="Language"></select></label></div></header>
+<section id="hero"><span id="top"></span>
+<svg id="hstar" viewBox="-104 -104 208 200" aria-hidden="true"><g data-star></g></svg>
+<div id="sea" aria-hidden="true"><svg viewBox="0 0 1200 300" preserveAspectRatio="none"><path class="wv" id="w1" fill="#2f7bd0" d="M-60 50Q20 24 100 50T260 50 420 50 580 50 740 50 900 50 1060 50 1220 50 1380 50V320H-60Z"/></svg>
+<div id="dhow"><svg viewBox="0 0 170 150"><path d="M76 14 160 104Q112 92 66 108Z" fill="#fff"/><path d="M76 14 66 108Q90 98 112 96Z" fill="#cfe5fb"/><path d="M70 6 82 118" stroke="#0a2e66" stroke-width="5" stroke-linecap="round"/><path d="M6 100Q30 116 84 116T160 106Q146 142 112 144H50Q18 140 6 100Z" fill="#0a2e66"/><path d="M12 112Q60 126 154 117" stroke="#4189dd" stroke-width="4" fill="none"/></svg></div>
+<svg viewBox="0 0 1200 300" preserveAspectRatio="none"><path class="wv b" id="w2" fill="#1c5cae" d="M-60 120Q40 92 140 120T340 120 540 120 740 120 940 120 1140 120 1340 120V320H-60Z"/><path fill="#fff" opacity=".85" d="M0 262C300 236 560 250 780 206S1080 176 1200 178V300H0Z"/><path fill="#f4bd62" d="M0 276C300 250 560 262 780 218S1080 188 1200 190V301H0Z"/><path fill="#dd9d45" d="M300 301C620 288 900 250 1200 246V301Z"/></svg></div>
+<div class="txt"><div><h1 data-i="h1">Learn to code in your own language</h1><p data-i="lead">Short, free coding and AI lessons for Somalis everywhere, at any age. No account and nothing to install.</p><div class="enter" style="--n:4"><button class="btn" id="go" data-i="start">Start lesson 1</button></div></div></div>
+<script>
+// decode(el): every letter fades in from a blur, one after another, then the element goes back to plain text.
+// Arabic letters join up, so Arabic goes word by word.
+function decode(el, text = el.textContent, wait = 0) {
+  clearTimeout(el._dc); el.textContent = text; if (matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  const parts = /[\u0600-\u06ff]/.test(text) ? text.split(/(\s+)/) : [...text], gap = Math.min(parts.length < 60 ? 34 : 14, 1500 / parts.length); el.textContent = '';
+  parts.forEach((c, i) => { if (!c.trim()) return el.append(c); const s = document.createElement('span'); s.className = 'ch'; s.textContent = c; s.style.setProperty('--at', wait + i * gap + 'ms'); el.append(s) });
+  el._dc = setTimeout(() => el.textContent = text, wait + parts.length * gap + 900);
+}
+decode(document.querySelector('#hero h1'), undefined, 150); decode(document.querySelector('#hero p'), undefined, 650);
+</script>
+<button id="mas" aria-label="Geeley"><span id="hi" data-i="hi">Hi, I'm Geeley!</span><span data-camel></span></button>
+</section>
+
+<style>
+#words{background:var(--deep);color:#fff}#words .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(28px,5vw,72px);align-items:center}#words p{color:#cfe3fb;margin:16px 0 22px;max-width:34em}
+.pick{display:flex;flex-wrap:wrap;gap:10px}.pick button{padding:8px 16px;border-radius:14px;background:#1b478a;box-shadow:0 4px 0 #061d43;transition:.15s;color:#fff;font-size:16px;min-height:44px}.pick button:active{transform:translateY(4px);box-shadow:none}.pick [aria-pressed=true]{background:#fff;color:#0a2e66}
+#prog{margin:0;font-size:clamp(15px,2vw,22px);line-height:2.15;overflow-x:auto;padding:6px 0}#prog b{display:inline-block;color:#0a2e66;background:#8cc3ff;border-radius:9px;padding:0 .5em;line-height:1.55;font-weight:600}#prog i{font-style:normal;color:#ffd894}#prog.sw b{animation:morph .5s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(var(--n)*45ms)}@keyframes morph{from{opacity:0;filter:blur(4px);transform:scale(.85)}}
+@media(max-width:760px){#words .in{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="words" class="band"><div class="in"><div data-e><h2 data-i="wordsH">Code is written in English. Here is what it says.</h2><p data-i="wordsP">Pick a language and watch the code words change. In lessons you always write the English ones.</p><div class="pick" id="wpick"></div></div><pre id="prog" data-e></pre></div></section>
+
+<style>
+#learn .in{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(24px,7vw,110px);align-items:start}#side{position:sticky;top:28px}#side p{color:var(--mut);margin:12px 0 18px}#pstar{width:100%;max-width:250px;display:block;margin:0 auto 18px;overflow:visible}#pstar polygon{fill:var(--soft);stroke:var(--line);stroke-width:1;transition:fill .8s}
+#stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0}#stats div{display:flex;flex-direction:column-reverse}#stats dd{margin:0;font:800 32px/1.1 Gabarito,sans-serif}#stats dt{font-size:14px;line-height:1.25;color:var(--mut)}
+.unit{padding-bottom:46px}.unit>div:first-child{display:flex;gap:16px;align-items:center;background:var(--blue);color:#fff;border-radius:22px;padding:18px 22px;box-shadow:0 6px 0 #123f7c}.unit h3{font-size:25px}.unit p{font-size:16px;margin-top:3px}.unit svg.u{width:44px;flex:none}
+.way{display:grid;justify-items:center;gap:20px;padding-top:28px;position:relative}.node{position:relative;transform:translateX(var(--x));display:grid;justify-items:center;gap:12px;padding:0;width:170px}[dir=rtl] .node{transform:translateX(calc(var(--x)*-1))}
+.node .c{width:84px;height:76px;border-radius:50%;display:grid;place-items:center;background:var(--soft);box-shadow:0 8px 0 var(--line);transition:.13s}.node:hover .c{transform:translateY(-3px);box-shadow:0 11px 0 var(--line)}.node:active .c{transform:translateY(8px);box-shadow:none}.node .c svg{width:42px;fill:var(--line)}
+.node.ok .c{background:var(--sand);box-shadow:0 8px 0 #c98a33}.node.ok svg{fill:#fff}.node.cur .c{background:var(--blue);box-shadow:0 8px 0 #123f7c}.node.cur .c svg{fill:#fff}.node.cur{gap:24px}.node.cur .tip{margin-bottom:-6px}.node.cur .c::after{content:"";position:absolute;width:104px;height:98px;top:-9px;border-radius:50%;border:5px solid var(--flag);animation:ring 1.8s ease-in-out infinite}@keyframes ring{50%{transform:scale(1.09);opacity:.45}}
+.node .tip{background:var(--bg);color:var(--link);border:2px solid var(--line);border-radius:12px;padding:3px 14px;margin-bottom:4px;animation:tip 1.6s ease-in-out infinite}@keyframes tip{50%{transform:translateY(-6px)}}.node small{font-size:16px;line-height:1.25}
+.way .pal{position:absolute;width:112px;top:22px;inset-inline-start:calc(50% + var(--p))}
+@media(max-width:900px){#learn .in{grid-template-columns:minmax(0,1fr)}#side{position:static;display:grid;grid-template-columns:120px minmax(0,1fr);gap:0 20px}#pstar{grid-row:span 3}#stats{grid-column:1/-1}}
+@media(max-width:520px){.way .pal{width:88px}}
+</style>
+<style>
+#learn{position:relative;padding-bottom:clamp(270px,27vw,400px);background:linear-gradient(var(--bg) 0 55%,light-dark(#c4e0fb,#164a94))}#learn>.in{position:relative;z-index:1}
+#sky{position:absolute;inset:0;overflow:clip;pointer-events:none}#sky canvas{position:sticky;top:0;display:block;width:100%;height:100vh;height:100lvh;color:light-dark(#5f9fe6,#e3f0ff)}
+#dunes{position:absolute;inset:auto 0 -1px;width:100%;height:clamp(200px,21vw,310px);direction:ltr;overflow:visible}#d1{fill:light-dark(#a3cbf5,#12397a)}#d2{fill:light-dark(#6ca6e8,#18509f)}#d3{fill:#1f66bd}
+.cml{fill:#f4bd62}.cml .far{fill:#c98a33}.cml .rug{fill:light-dark(#0a2e66,#fff)}.cml .leg{transform-box:fill-box;transform-origin:50% 0;animation:walk 1.1s ease-in-out infinite alternate}.cml .leg.o{animation-direction:alternate-reverse}@keyframes walk{from{transform:rotate(-15deg)}to{transform:rotate(15deg)}}
+</style>
+<section id="learn" class="band"><div id="sky" aria-hidden="true"><canvas></canvas><svg id="dunes"><path id="d1"/><path id="d2"/><g id="cv"></g><path id="d3"/></svg></div><div class="in"><div id="side"><svg id="pstar" viewBox="-104 -104 208 200" aria-hidden="true"></svg><div><h2 data-i="pathH">Your path</h2><p data-i="pathP">Finish a unit to light one point of the star.</p></div><dl id="stats"><div><dt data-i="lessonsN">lessons done</dt><dd id="s1">0</dd></div><div><dt data-i="streak">day streak</dt><dd id="s2">0</dd></div><div><dt data-i="points">points</dt><dd id="s3">0</dd></div></dl></div><div id="path"></div></div></section>
+
+<style>
+#play{background:var(--blue);color:#fff}#play .hd2{display:flex;flex-wrap:wrap;gap:14px 40px;align-items:end;justify-content:space-between;margin-bottom:26px}#play p{max-width:36em;margin-top:12px}.two{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);border-radius:22px;overflow:hidden;color:#0a2549;background:#fff}
+.ed textarea{display:block;width:100%;border:0;resize:vertical;background:#fff;color:#0a2549;font-size:17px;line-height:1.6;padding:18px 20px;outline-offset:-3px;tab-size:4;white-space:pre;overflow:auto}.keys{display:flex;gap:6px;overflow-x:auto;padding:8px 12px;background:#e6f1fd;direction:ltr}.keys button{flex:1 0 44px;min-height:44px;border-radius:10px;background:#fff;color:#0a2549;box-shadow:0 3px 0 #bcd8f6;font:600 17px "Atkinson Hyperlegible Mono",monospace;padding:0 8px;white-space:nowrap}.keys button:active{transform:translateY(3px);box-shadow:none}
+.res{background:var(--deep);color:#fff;padding:18px 20px;display:flex;flex-direction:column;gap:12px}.res pre{margin:0;flex:1;white-space:pre-wrap;overflow-wrap:anywhere;font-size:17px;min-height:90px}.er{background:#5b2320;color:#ffd9ce;border-radius:12px;padding:10px 14px;animation:clear .4s;overflow-wrap:anywhere}.er code{color:#fff}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+#about{background:var(--deep);color:#fff;padding-bottom:0;overflow:clip}#about .in{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:40px;align-items:end}#about p{color:#d5e7fc;font-size:19px;max-width:36em;margin:22px 0 26px}#about .who{padding-bottom:56px;line-height:1.35}#about .who strong{font:800 24px Gabarito,sans-serif;display:block}#about .pl{max-width:300px;justify-self:center;width:100%}
+footer{background:#f4bd62;color:#3a2203;padding:20px max(5vw,18px)}footer .in{display:flex;flex-wrap:wrap;gap:8px 26px;align-items:center}footer a{color:inherit;font-weight:700;padding:10px 0}footer span:last-child{margin-inline-start:auto}
+@media(max-width:760px){#about .in{grid-template-columns:minmax(0,1fr);gap:0}#about .who{padding-bottom:20px}#about .pl{max-width:210px}}
+</style>
+<section id="play" class="band"><div class="in"><div class="hd2" data-e><div><h2 data-i="playH">Try your own code</h2><p data-i="playP">Write beginner Python and run it right here. Mistakes are explained in plain words.</p></div><div class="pick" id="exs" role="group"></div></div>
+<div class="two" data-e><div class="ed"><textarea id="code" rows="10" aria-label="Python"></textarea></div><div class="res" aria-live="polite"><h3 data-i="out">Result</h3><pre id="pout"></pre><div id="perr" class="er" hidden></div><button class="btn" id="run" data-i="run">Run</button></div></div>
+</div></section>
+<section id="about" class="band"><div class="in"><div data-e><h2 data-i="missH">Not enough Somalis know how to use AI yet. Aqoon Labs is here to change that.</h2><p data-i="missP">Aqoon means knowledge. The course starts with a first line of code and ends with asking an AI good questions and checking what it says. It is free for every kid, parent and grandparent.</p><div class="who"><strong>Salman Abdullahi</strong><span data-i="by">Computer science student and founder of Aqoon Labs</span></div></div><span class="pl" data-camel></span></div></section>
+<footer><div class="in"><a href="#learn" data-i="learn">Lessons</a><a href="#play" data-i="play">Playground</a><a href="#about" data-i="about">About</a><span data-i="save">Your progress is saved in this browser.</span></div></footer>
+<style>
+#tabs{display:none}
+@media(max-width:760px){#tabs{display:flex;position:fixed;z-index:9;inset:auto 0 0;background:var(--bg);border-top:2px solid var(--line);padding:6px 10px max(8px,env(safe-area-inset-bottom))}#tabs a{flex:1;display:grid;justify-items:center;color:var(--mut);text-decoration:none;font-weight:600;font-size:14px;padding:6px 2px;border-radius:14px;transition:.25s}#tabs a svg{width:26px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;transition:transform .3s var(--spring)}#tabs a[aria-current]{color:var(--link);background:var(--soft)}#tabs a[aria-current] svg{transform:translateY(-2px) scale(1.12)}footer{padding-bottom:104px}footer a{display:none}}
+</style>
+<nav id="tabs"><a href="#learn"><svg viewBox="0 0 24 24"><path d="m12 3 2.7 5.8 6.3.7-4.7 4.3 1.3 6.2L12 16.9 6.4 20l1.3-6.2L3 9.5l6.3-.7Z"/></svg><span data-i="learn">Lessons</span></a><a href="#play"><svg viewBox="0 0 24 24"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg><span data-i="play">Playground</span></a><a href="#about"><svg viewBox="0 0 24 24"><path d="M12 20S4 15 4 9.2A4.2 4.2 0 0 1 12 7a4.2 4.2 0 0 1 8 2.2C20 15 12 20 12 20Z"/></svg><span data-i="about">About</span></a></nav>
+
+<style>
+dialog{border:0;padding:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;background:var(--bg);color:var(--ink);overflow:hidden}dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto;animation:clear .45s}
+#bar{display:flex;align-items:center;gap:14px;max-width:860px;width:100%;margin:auto;padding:max(14px,env(safe-area-inset-top)) 18px 14px}#bar button{width:44px;height:44px;min-height:0;padding:9px;flex:none;border-radius:12px;color:var(--mut)}#bar svg{width:100%;display:block;stroke:currentColor;fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}#pg{flex:1;height:18px;background:var(--soft);border-radius:9px;overflow:hidden}#pg i{display:block;height:100%;width:0;border-radius:9px;background:linear-gradient(#8cc3ff 0 40%,var(--flag) 40%);transition:width .7s var(--spring)}
+#stage{overflow-y:auto;padding:26px 18px 30px}#stage>div{max-width:720px;margin:auto}#stage .go{animation:clear .5s cubic-bezier(.2,.8,.2,1)}
+.say{display:grid;grid-template-columns:clamp(104px,18vw,140px) minmax(0,1fr);gap:20px;align-items:end;margin-bottom:24px}.say p{border:2px solid var(--line);border-radius:22px;border-end-start-radius:5px;padding:16px 20px;font-size:clamp(17px,2.4vw,21px);line-height:1.45;margin-bottom:18px}
+.bub{position:relative}.hear{position:absolute;top:-20px;inset-inline-end:10px;width:46px;height:44px;min-height:0;padding:10px;border-radius:14px;background:var(--blue);color:#fff;box-shadow:0 4px 0 #123f7c}.hear:active{transform:translateY(4px);box-shadow:none}.hear svg{display:block;width:100%;stroke:currentColor;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+#stage [data-m]{cursor:pointer}.cd{background:var(--deep);color:#fff;border-radius:18px;padding:16px 20px;margin:0 0 14px;font-size:clamp(15px,2.2vw,18px);line-height:1.65;overflow-x:auto}.cd u{text-decoration:none;color:#8cc3ff}.cd s{text-decoration:none;color:#ffd894}.cd em{font-style:normal;color:#9db8da}.ot{border:2px solid var(--line);border-radius:18px;padding:12px 20px;margin:0 0 14px;white-space:pre-wrap;font-size:17px;overflow-wrap:anywhere}.lab{font-weight:700;font-size:15px;color:var(--mut);margin-bottom:6px}
+.ops{display:grid;gap:14px;margin-top:20px}.op,.tile{border:2px solid var(--line);background:var(--bg);border-radius:16px;box-shadow:0 4px 0 var(--line);transition:transform .1s,box-shadow .1s,background .2s}.op{padding:13px 18px;text-align:start;font:600 17px "Atkinson Hyperlegible Next","Baloo Bhaijaan 2",sans-serif;overflow-wrap:anywhere}.op:active,.tile:active{transform:translateY(4px);box-shadow:none}.op[aria-pressed=true]{background:var(--soft);border-color:var(--flag);box-shadow:0 4px 0 var(--flag)}.op.y{background:var(--ok);border-color:var(--okk);box-shadow:0 4px 0 var(--okk);animation:hop .5s var(--spring)}.op.n{background:var(--bad);border-color:var(--badk);box-shadow:0 4px 0 var(--badk);animation:shake .4s}
+@keyframes hop{40%{transform:scale(1.03) translateY(-6px)}}@keyframes shake{25%,75%{transform:translateX(-7px)}50%{transform:translateX(7px)}}
+.slot{direction:ltr;display:flex;flex-wrap:wrap;gap:10px;min-height:76px;border-block:2px solid var(--line);padding:12px 0;margin:8px 0 24px}.slot.n{animation:shake .4s}.pool{direction:ltr;display:flex;flex-wrap:wrap;gap:12px;justify-content:center;min-height:56px}.tile{padding:8px 16px;font:600 18px "Atkinson Hyperlegible Mono",monospace}
+#stage .ed{border:2px solid var(--line);border-radius:18px;overflow:hidden;margin-bottom:14px}
+#foot{border-top:2px solid var(--line);transition:background .3s;padding:16px 18px max(20px,env(safe-area-inset-bottom))}#foot>div{max-width:720px;margin:auto;display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:flex-end}#fb{flex:1 1 280px;animation:clear .4s}#fb strong{font:800 23px Gabarito,"Baloo Bhaijaan 2",sans-serif;display:block}#fb p code{background:#ffffff40}#foot.y{background:var(--ok);color:var(--okk);border-color:transparent}#foot.n{background:var(--bad);color:var(--badk);border-color:transparent}#foot .lnk{text-decoration:underline;text-underline-offset:4px;font-size:16px}
+.fin{text-align:center;display:grid;justify-items:center;gap:18px;padding-top:3vh}.fin [data-m]{width:min(210px,46vw)}.fin svg.big{width:150px;overflow:visible}.fin .big polygon{fill:var(--soft);stroke:var(--line)}.fin .big .lit{fill:var(--sand);stroke:#c98a33;animation:pop .7s var(--spring) backwards;animation-delay:calc(var(--n)*110ms)}.fin .pt{font:800 30px Gabarito,sans-serif;color:var(--link)}
+#fx{position:fixed;inset:0;pointer-events:none;overflow:hidden}#fx svg{position:absolute;width:26px}
+@media(max-width:520px){#foot .btn{width:100%}.say{gap:12px}.say p{padding:12px 14px}}
+</style>
+<dialog id="dlg" aria-label="Lesson"><div id="bar"><button id="x"><svg viewBox="0 0 24 24"><path d="M5 5 19 19M19 5 5 19"/></svg></button><div id="pg" role="progressbar" aria-valuemin="0" aria-valuemax="100"><i></i></div><button id="snd"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9Z"/><path class="on" d="M16 9q2 3 0 6M19 6q4 6 0 12"/></svg></button></div><div id="stage"><div></div></div><div id="foot"><div><div id="fb" aria-live="assertive" hidden></div><button class="lnk" id="sol" hidden></button><button class="btn blue" id="ck"></button></div></div><div id="fx" aria-hidden="true"></div></dialog>
+<script src="lenis.min.js"></script><script src="py.js"></script><script src="i18n.js"></script><script src="lessons.js"></script><script src="app.js"></script>
+<script>if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("sw.js"));</script>
+</body></html>
